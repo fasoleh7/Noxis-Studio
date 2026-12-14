@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noxis Studio — Creative Map & Digital Worlds | noxis.web.id</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter (SF Pro aesthetic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Pendukung -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        noxis: {
+                            midnight: '#060812',
+                            deep: '#0c1024',
+                            slate: '#131936',
+                            moonlight: '#e2e8f0',
+                            silver: '#94a3b8',
+                            accent: '#818cf8',
+                            violet: '#a78bfa'
+                        }
+                    },
+                    animation: {
+                        'aurora-slow': 'aurora 18s ease-in-out infinite alternate',
+                        'aurora-reverse': 'auroraReverse 22s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1) rotate(0deg)' },
+                            '50%': { transform: 'translate(40px, -30px) scale(1.08) rotate(4deg)' },
+                            '100%': { transform: 'translate(-25px, 25px) scale(0.96) rotate(-3deg)' },
+                        },
+                        auroraReverse: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(-45px, 35px) scale(1.1)' },
+                            '100%': { transform: 'translate(30px, -20px) scale(0.95)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.55' },
+                            '50%': { opacity: '0.95' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           LIQUID GLASS & MACOS TAHOE DESIGN SYSTEM
+           ========================================================= */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.055);
+            --glass-bg-hover: rgba(255, 255, 255, 0.09);
+            --glass-elevated: rgba(17, 23, 46, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --glass-specular: rgba(255, 255, 255, 0.38);
+            --glass-shadow: 0 24px 48px -12px rgba(2, 4, 15, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        body {
+            background-color: #050711;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Lapisan Liquid Glass Utama */
+        .liquid-glass {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.085) 0%,
+                rgba(255, 255, 255, 0.03) 50%,
+                rgba(255, 255, 255, 0.055) 100%
+            );
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 20px 45px -15px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0.5px var(--glass-specular),
+                inset 0 -1px 0.5px rgba(255, 255, 255, 0.05);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.35s ease,
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .liquid-glass-hover:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.12) 0%,
+                rgba(255, 255, 255, 0.045) 55%,
+                rgba(167, 139, 250, 0.09) 100%
+            );
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 
+                0 28px 55px -15px rgba(2, 4, 18, 0.82),
+                0 0 25px rgba(129, 140, 248, 0.14),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        /* Jendela macOS Tahoe Elevated Glass */
+        .macos-window {
+            background: linear-gradient(
+                160deg,
+                rgba(24, 31, 62, 0.72) 0%,
+                rgba(11, 15, 34, 0.82) 100%
+            );
+            backdrop-filter: blur(36px) saturate(200%);
+            -webkit-backdrop-filter: blur(36px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 
+                0 32px 70px -12px rgba(0, 0, 0, 0.85),
+                inset 0 1px 1px rgba(255, 255, 255, 0.42),
+                inset 1px 0 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Pill & Button Specular Glass */
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        .glass-btn-primary {
+            background: linear-gradient(135deg, rgba(226, 232, 240, 0.95) 0%, rgba(199, 210, 254, 0.92) 100%);
+            color: #070a17;
+            box-shadow: 
+                0 10px 25px -5px rgba(165, 180, 252, 0.35),
+                inset 0 1px 1px #ffffff;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 15px 32px -5px rgba(165, 180, 252, 0.52),
+                inset 0 1px 1px #ffffff;
+            background: #ffffff;
+        }
+
+        /* Input Glass */
+        .glass-input {
+            background: rgba(8, 12, 28, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+            transition: all 0.25s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            border-color: rgba(165, 180, 252, 0.6);
+            background: rgba(12, 18, 42, 0.72);
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050711;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.45);
+        }
+
+        /* Noise texture halus untuk kesan kaca taktil */
+        .noise-overlay {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* =========================================================
+           INTERACTIVE LIQUID GLASS SPOTLIGHT, 3D TILT & TOUCH RIPPLE
+           ========================================================= */
+        .liquid-glass,
+        .macos-window {
+            position: relative;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            --spotlight-opacity: 0;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .liquid-glass::before,
+        .macos-window::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                420px circle at var(--mouse-x) var(--mouse-y),
+                rgba(199, 210, 254, 0.18),
+                rgba(129, 140, 248, 0.07) 40%,
+                transparent 75%
+            );
+            opacity: var(--spotlight-opacity);
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .liquid-glass::after,
+        .macos-window::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: radial-gradient(
+                280px circle at var(--mouse-x) var(--mouse-y),
+                rgba(255, 255, 255, 0.65),
+                rgba(165, 180, 252, 0.25) 45%,
+                transparent 75%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: var(--spotlight-opacity);
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Touch & Click Liquid Ripple */
+        .touch-ripple {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 45;
+            transform: translate(-50%, -50%) scale(0.2);
+            border: 1.5px solid rgba(199, 210, 254, 0.75);
+            background: radial-gradient(circle, rgba(165, 180, 252, 0.35) 0%, transparent 70%);
+            box-shadow: 0 0 18px rgba(129, 140, 248, 0.45);
+            animation: rippleExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes rippleExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0.2);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(4.2);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+           ROAMING BLACK CAT MASCOT ("NOX") ANIMATIONS
+           ========================================================= */
+        #noxMascotContainer {
+            position: fixed;
+            bottom: 10px;
+            left: 0;
+            z-index: 48;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            will-change: transform;
+        }
+
+        #noxInteractiveHitbox {
+            pointer-events: auto;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nox-sprite-flip {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center bottom;
+        }
+
+        /* Animasi Kaki Berjalan Bolak-Balik */
+        .nox-walking .nox-leg-front-l {
+            animation: legSwingA 0.28s ease-in-out infinite alternate;
+            transform-origin: 42px 44px;
+        }
+        .nox-walking .nox-leg-front-r {
+            animation: legSwingB 0.28s ease-in-out infinite alternate;
+            transform-origin: 46px 44px;
+        }
+        .nox-walking .nox-leg-back-l {
+            animation: legSwingB 0.28s ease-in-out infinite alternate;
+            transform-origin: 24px 44px;
+        }
+        .nox-walking .nox-leg-back-r {
+            animation: legSwingA 0.28s ease-in-out infinite alternate;
+            transform-origin: 28px 44px;
+        }
+        .nox-walking .nox-body-group {
+            animation: bodyBob 0.28s ease-in-out infinite alternate;
+        }
+
+        /* Animasi Berlari Lebih Cepat */
+        .nox-running .nox-leg-front-l {
+            animation: legSwingA 0.16s ease-in-out infinite alternate;
+            transform-origin: 42px 44px;
+        }
+        .nox-running .nox-leg-front-r {
+            animation: legSwingB 0.16s ease-in-out infinite alternate;
+            transform-origin: 46px 44px;
+        }
+        .nox-running .nox-leg-back-l {
+            animation: legSwingB 0.16s ease-in-out infinite alternate;
+            transform-origin: 24px 44px;
+        }
+        .nox-running .nox-leg-back-r {
+            animation: legSwingA 0.16s ease-in-out infinite alternate;
+            transform-origin: 28px 44px;
+        }
+        .nox-running .nox-body-group {
+            animation: bodyBob 0.16s ease-in-out infinite alternate;
+        }
+
+        /* Animasi Peregangan Singkat Saat Berhenti Sejenak */
+        .nox-stretching .nox-body-group {
+            animation: catStretch 1.1s ease-in-out infinite alternate;
+            transform-origin: center bottom;
+        }
+
+        @keyframes legSwingA {
+            0% { transform: rotate(-26deg); }
+            100% { transform: rotate(26deg); }
+        }
+        @keyframes legSwingB {
+            0% { transform: rotate(26deg); }
+            100% { transform: rotate(-26deg); }
+        }
+        @keyframes bodyBob {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-2.4px); }
+        }
+        @keyframes catStretch {
+            0% { transform: scale(1, 1) translateY(0); }
+            100% { transform: scale(1.06, 0.92) translateY(1.5px); }
+        }
+
+        /* Ekor Mengayun */
+        .nox-tail {
+            transform-origin: 18px 39px;
+            animation: tailSway 2.1s ease-in-out infinite alternate;
+        }
+        .nox-running .nox-tail {
+            animation: tailSway 0.65s ease-in-out infinite alternate;
+        }
+        @keyframes tailSway {
+            0% { transform: rotate(-12deg); }
+            100% { transform: rotate(16deg); }
+        }
+
+        /* Mata Berkedip */
+        .nox-eyes {
+            transform-origin: center 26px;
+            animation: catBlink 4.5s infinite;
+        }
+        @keyframes catBlink {
+            0%, 94%, 100% { transform: scaleY(1); }
+            97% { transform: scaleY(0.08); }
+        }
+
+        /* Lompat Senang saat diklik / di-tap */
+        .nox-jump {
+            animation: catJump 0.55s cubic-bezier(0.28, 0.84, 0.42, 1);
+        }
+        @keyframes catJump {
+            0% { transform: translateY(0) scale(1, 1); }
+            25% { transform: translateY(2px) scale(1.08, 0.9); }
+            55% { transform: translateY(-28px) scale(0.95, 1.08); }
+            85% { transform: translateY(0) scale(1.04, 0.96); }
+            100% { transform: translateY(0) scale(1, 1); }
+        }
+
+        /* Gelembung Reaksi Kucing */
+        .nox-bubble {
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Jejak Kaki Bercahaya */
+        .nox-paw-print {
+            position: fixed;
+            bottom: 12px;
+            pointer-events: none;
+            z-index: 44;
+            animation: pawFade 1.8s ease-out forwards;
+        }
+        @keyframes pawFade {
+            0% { opacity: 0.65; transform: scale(0.9); }
+            100% { opacity: 0; transform: scale(0.6) translateY(-4px); }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-indigo-400/30 selection:text-white">
+
+    <!-- =========================================================
+         BACKGROUND AMBIENT ORBS & LIQUID MESH (MACOS TAHOE NIGHT)
+         ========================================================= -->
+    <div id="ambientParallaxLayer" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none transition-transform duration-300 ease-out">
+        <!-- Base Deep Midnight Gradient -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#111936_0%,#060813_60%,#03040a_100%)]"></div>
+        
+        <!-- Moonlight Halo Top Right -->
+        <div id="orbMoonlight" class="absolute -top-32 right-[8%] w-[520px] h-[520px] rounded-full bg-indigo-500/20 blur-[120px] animate-aurora-slow"></div>
+        
+        <!-- Silver-Violet Nebula Left -->
+        <div id="orbNebula" class="absolute top-[28%] -left-32 w-[480px] h-[480px] rounded-full bg-violet-500/15 blur-[130px] animate-aurora-reverse"></div>
+        
+        <!-- Deep Cyan/Slate Reflection Bottom -->
+        <div class="absolute bottom-[-10%] right-[22%] w-[560px] h-[460px] rounded-full bg-sky-500/12 blur-[140px] animate-aurora-slow"></div>
+
+        <!-- Subtle Starry Grid -->
+        <div class="absolute inset-0 noise-overlay opacity-45"></div>
+    </div>
+
+    <!-- =========================================================
+         1. FLOATING GLASS NAVBAR (MACOS DOCK / MENU BAR STYLE)
+         ========================================================= -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
+        <nav class="max-w-6xl mx-auto liquid-glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
+            <!-- Brand Logo: Black Cat + Crescent Moon -->
+            <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-slate-200/20 to-indigo-400/10 border border-white/25 flex items-center justify-center shadow-inner overflow-hidden group-hover:scale-105 transition-transform duration-300">
+                    <!-- Custom SVG Logo Noxis Studio -->
+                    <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Noxis Studio">
+                        <defs>
+                            <linearGradient id="moonGradNav" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="55%" stop-color="#CBD5E1"/>
+                                <stop offset="100%" stop-color="#818CF8"/>
+                            </linearGradient>
+                            <linearGradient id="catGradNav" x1="20" y1="22" x2="46" y2="56" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#090D1C"/>
+                                <stop offset="100%" stop-color="#020308"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Cahaya Bulan Sabit -->
+                        <path d="M44.5 12.2C39.2 9.4 32.7 9.1 26.8 11.7C16.7 16.1 12.1 27.9 16.5 38.0C20.9 48.1 32.7 52.7 42.8 48.3C46.2 46.8 49.0 44.5 51.1 41.7C44.5 43.3 37.4 40.2 34.2 33.7C30.8 26.8 33.6 18.4 40.5 14.9C41.8 14.3 43.1 13.8 44.5 12.2Z" fill="url(#moonGradNav)"/>
+                        <!-- Bintang Kecil -->
+                        <circle cx="48" cy="21" r="1.6" fill="#E0E7FF"/>
+                        <circle cx="52" cy="29" r="1.1" fill="#A5B4FC"/>
+                        <!-- Siluet Kucing Hitam Duduk Anggun di Lengkungan Bulan -->
+                        <path d="M25.5 47.5C25.2 42.2 26.8 36.8 29.4 33.4L28.6 26.8L32.4 29.6C34.2 29.1 36.2 29.1 38.0 29.6L41.8 26.8L41.0 33.4C43.5 36.6 44.6 41.4 44.0 46.5C38.6 49.6 31.6 49.9 25.5 47.5Z" fill="url(#catGradNav)" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linejoin="round"/>
+                        <!-- Ekor Kucing Melengkung -->
+                        <path d="M26.2 45.8C21.5 45.2 19.2 41.2 21.0 37.5C22.2 35.1 24.4 35.6 24.0 37.6C23.6 39.5 24.8 41.4 27.0 41.8" stroke="#060914" stroke-width="2.6" stroke-linecap="round"/>
+                        <!-- Mata Kucing Bersinar Lembut -->
+                        <ellipse cx="32.7" cy="33.5" rx="1.1" ry="1.4" fill="#C7D2FE"/>
+                        <ellipse cx="37.7" cy="33.5" rx="1.1" ry="1.4" fill="#C7D2FE"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+                        Noxis <span class="text-indigo-300 font-semibold">Studio</span>
+                    </span>
+                    <span class="text-[11px] text-slate-400 tracking-wider font-medium mt-0.5">noxis.web.id</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-1.5 bg-white/[0.03] border border-white/10 rounded-full px-2 py-1">
+                <a href="#beranda" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Beranda</a>
+                <a href="#galeri" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Galeri Map & Project</a>
+                <a href="#tentang" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Tentang</a>
+                <a href="#kontak" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Kontak</a>
+            </div>
+
+            <!-- Right Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Tombol Toggle Maskot Kucing Nox -->
+                <button id="toggleCatBtn" onclick="toggleNoxCat()" title="Panggil / Sembunyikan Kucing Nox" aria-label="Toggle Maskot Kucing Nox" class="glass-pill px-3 py-2 rounded-full text-xs font-semibold text-indigo-200 hover:text-white hover:bg-white/15 transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-cat text-sm"></i>
+                    <span class="hidden sm:inline" id="toggleCatLabel">Nox: Aktif</span>
+                </button>
+
+                <a href="#kontak" class="glass-btn-primary text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-full inline-flex items-center gap-2">
+                    <span>Hubungi Kami</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobileMenuBtn" aria-label="Menu Navigasi" class="md:hidden w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-200 hover:text-white">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Glass Menu -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 liquid-glass rounded-3xl p-4 flex-col gap-2">
+            <a href="#beranda" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-200 hover:bg-white/10">Beranda</a>
+            <a href="#galeri" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-200 hover:bg-white/10">Galeri Map & Project</a>
+            <a href="#tentang" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-200 hover:bg-white/10">Tentang Studio</a>
+            <a href="#kontak" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-200 hover:bg-white/10">Kontak</a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. HERO SECTION (MACOS TAHOE GLASS SHOWCASE)
+         ========================================================= -->
+    <main id="beranda" class="pt-32 sm:pt-36 pb-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Kolom Kiri: Copywriting & CTA -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Status Pill -->
+                    <div class="inline-flex items-center gap-2.5 glass-pill px-4 py-1.5 rounded-full text-xs sm:text-sm text-indigo-200 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Noxis Studio Official • Creative World & Map Crafting</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.12]">
+                        Merancang Dunia Virtual &amp; <span class="bg-gradient-to-r from-white via-indigo-200 to-violet-300 bg-clip-text text-transparent">Map Interaktif</span> Penuh Estetika.
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Selamat datang di <strong class="text-white font-semibold">noxis.web.id</strong>. Kami membangun lingkungan map 3D, arena simulasi, hingga antarmuka digital modern dengan detail atmosferik tinggi dan sentuhan visual malam yang ikonik.
+                    </p>
+
+                    <!-- Tombol Aksi Utama -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#galeri" class="glass-btn-primary font-semibold px-6 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2.5">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Eksplorasi Galeri Map</span>
+                        </a>
+                        <button onclick="openAddModal()" class="liquid-glass hover:bg-white/10 text-white font-medium px-6 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2.5 transition">
+                            <i class="fa-solid fa-plus text-indigo-300"></i>
+                            <span>Tambah Project Baru</span>
+                        </button>
+                    </div>
+
+                    <!-- Mini Statistik Studio -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-lg mx-auto lg:mx-0">
+                        <div class="liquid-glass rounded-2xl p-3.5 text-center lg:text-left">
+                            <div id="statTotalProjects" class="font-display text-2xl sm:text-3xl font-bold text-white">6+</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Map &amp; Project</div>
+                        </div>
+                        <div class="liquid-glass rounded-2xl p-3.5 text-center lg:text-left">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-200">3D / UI</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Fokus Eksplorasi</div>
+                        </div>
+                        <div class="liquid-glass rounded-2xl p-3.5 text-center lg:text-left">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">100%</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Karya Orisinal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Jendela macOS Tahoe dengan Logo Emblem Kucing & Bulan -->
+                <div class="lg:col-span-5">
+                    <div id="heroWindowCard" class="macos-window rounded-[28px] p-4 sm:p-5 animate-float relative">
+                        <!-- macOS Window Title Bar -->
+                        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#ff5f57] shadow-sm"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#febc2e] shadow-sm"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#28c840] shadow-sm"></span>
+                            </div>
+                            <div class="glass-pill px-3 py-1 rounded-full text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lock text-[9px] text-emerald-400"></i>
+                                <span>noxis.web.id — Studio Identity</span>
+                            </div>
+                            <div class="w-8"></div>
+                        </div>
+
+                        <!-- Emblem Utama Logo Kucing Hitam & Bulan Sabit -->
+                        <div class="relative rounded-2xl bg-gradient-to-b from-[#0d1430] via-[#080c1e] to-[#050712] border border-white/15 p-6 flex flex-col items-center justify-center overflow-hidden">
+                            <!-- Cahaya Latar Belakang Bulan -->
+                            <div class="absolute w-44 h-44 rounded-full bg-indigo-400/20 blur-2xl animate-pulse-glow"></div>
+
+                            <!-- Large Emblem SVG: Black Cat & Crescent Moon -->
+                            <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-48 sm:h-48 relative z-10 drop-shadow-[0_12px_28px_rgba(129,140,248,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="heroMoonGrad" x1="35" y1="25" x2="180" y2="190" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="45%" stop-color="#E2E8F0"/>
+                                        <stop offset="85%" stop-color="#A5B4FC"/>
+                                        <stop offset="100%" stop-color="#6366F1"/>
+                                    </linearGradient>
+                                    <linearGradient id="heroCatBody" x1="80" y1="75" x2="145" y2="180" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#11162B"/>
+                                        <stop offset="45%" stop-color="#070A14"/>
+                                        <stop offset="100%" stop-color="#020308"/>
+                                    </linearGradient>
+                                    <linearGradient id="rimHighlight" x1="80" y1="75" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="rgba(255,255,255,0.55)"/>
+                                        <stop offset="100%" stop-color="rgba(129,140,248,0.08)"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Cincin Orbit Tipis -->
+                                <circle cx="110" cy="110" r="88" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="4 6"/>
+                                
+                                <!-- Bintang & Kilau Malam -->
+                                <path d="M162 56L164 62L170 64L164 66L162 72L160 66L154 64L160 62L162 56Z" fill="#E0E7FF"/>
+                                <circle cx="176" cy="92" r="2.2" fill="#A5B4FC"/>
+                                <circle cx="48" cy="68" r="1.8" fill="#CBD5E1" opacity="0.7"/>
+                                <circle cx="152" cy="156" r="1.6" fill="#C7D2FE" opacity="0.8"/>
+
+                                <!-- Bulan Sabit Besar (Crescent Moon) -->
+                                <path d="M153.5 39.5C135.2 29.8 112.8 28.8 92.5 37.8C57.6 53.2 41.8 94.0 57.2 128.9C72.6 163.8 113.4 179.6 148.3 164.2C160.1 159.0 169.8 151.1 177.0 141.4C154.2 146.9 129.6 136.2 118.5 113.8C106.8 90.0 116.5 61.1 140.3 49.0C144.8 46.7 149.2 45.0 153.5 39.5Z" fill="url(#heroMoonGrad)"/>
+
+                                <!-- Siluet Kucing Hitam (Black Cat) Bertengger di Lengkungan Bulan -->
+                                <g>
+                                    <!-- Ekor Panjang Melengkung -->
+                                    <path d="M92 156C72 155 62 140 69 125C74 114 84 117 82 125C80 132 86 139 96 141" stroke="#050711" stroke-width="8.5" stroke-linecap="round"/>
+                                    <path d="M92 156C72 155 62 140 69 125C74 114 84 117 82 125" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-linecap="round"/>
+
+                                    <!-- Badan & Kepala Kucing Hitam -->
+                                    <path d="M89 162C88 143 93 125 102 113L99 90L112 100C118 98.2 125 98.2 131 100L144 90L141 113C149 124 153 141 151 159C132 169 109 170 89 162Z" fill="url(#heroCatBody)" stroke="url(#rimHighlight)" stroke-width="1.6" stroke-linejoin="round"/>
+
+                                    <!-- Telinga Dalam Halus -->
+                                    <path d="M103 96L109 101L104 104Z" fill="rgba(165,180,252,0.25)"/>
+                                    <path d="M140 96L134 101L139 104Z" fill="rgba(165,180,252,0.25)"/>
+
+                                    <!-- Mata Kucing Bercahaya Silver-Indigo -->
+                                    <ellipse cx="113" cy="113" rx="3.4" ry="4.4" fill="#E0E7FF"/>
+                                    <ellipse cx="130" cy="113" rx="3.4" ry="4.4" fill="#E0E7FF"/>
+                                    <!-- Pupil Vertikal -->
+                                    <ellipse cx="113" cy="113" rx="1.1" ry="3.2" fill="#090D1C"/>
+                                    <ellipse cx="130" cy="113" rx="1.1" ry="3.2" fill="#090D1C"/>
+                                </g>
+                            </svg>
+
+                            <div class="text-center mt-2 relative z-10">
+                                <span class="text-xs uppercase tracking-[0.25em] text-indigo-300/90 font-semibold">Nocturnal Craftsmanship</span>
+                                <h2 class="font-display text-xl font-bold text-white mt-0.5">NOXIS STUDIO</h2>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Quick Preview Bar inside Window -->
+                        <div class="mt-4 grid grid-cols-2 gap-2.5">
+                            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-white">Custom Maps</div>
+                                    <div class="text-[11px] text-slate-400">3D &amp; World Design</div>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-violet-500/20 border border-violet-400/30 flex items-center justify-center text-violet-300">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-white">Digital Systems</div>
+                                    <div class="text-[11px] text-slate-400">Game &amp; Web UI</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         MASKOT KUCING HITAM INTERAKTIF ("NOX") YANG JALAN-JALAN
+         ========================================================= -->
+    <div id="noxMascotContainer" aria-label="Maskot Kucing Hitam Noxis Studio">
+        <div id="noxInteractiveHitbox" class="relative flex flex-col items-center">
+            <!-- Gelembung Reaksi / Meow -->
+            <div id="noxBubble" class="nox-bubble opacity-0 scale-75 -translate-y-1 mb-1 px-2.5 py-1 rounded-full macos-window text-[11px] font-semibold text-indigo-100 whitespace-nowrap shadow-lg flex items-center gap-1">
+                <span id="noxBubbleIcon">🌙</span>
+                <span id="noxBubbleText">Meow!</span>
+            </div>
+
+            <!-- Wrapper Lompat & Flip Arah -->
+            <div id="noxJumpWrapper">
+                <div id="noxFlipWrapper" class="nox-sprite-flip">
+                    <!-- SVG Kucing Hitam Nox yang Lucu & Beranimasi -->
+                    <svg id="noxCatSvg" viewBox="0 0 68 58" class="w-16 h-14 sm:w-[72px] sm:h-[62px] drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="noxFurGrad" x1="20" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#1E2542"/>
+                                <stop offset="45%" stop-color="#0B0F1F"/>
+                                <stop offset="100%" stop-color="#04060E"/>
+                            </linearGradient>
+                            <linearGradient id="noxRim" x1="20" y1="10" x2="54" y2="45" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="rgba(224,231,255,0.65)"/>
+                                <stop offset="100%" stop-color="rgba(129,140,248,0.12)"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Ekor Melengkung -->
+                        <path class="nox-tail" d="M18 39C9 37 5 29 9 22C11.5 18 15.5 19.5 14.5 23.5C13.5 27 16 31 20 33" stroke="#080B18" stroke-width="4.5" stroke-linecap="round"/>
+                        <path class="nox-tail" d="M18 39C9 37 5 29 9 22C11.5 18 15.5 19.5 14.5 23.5" stroke="rgba(199,210,254,0.35)" stroke-width="1" stroke-linecap="round"/>
+
+                        <!-- Kaki Belakang -->
+                        <rect class="nox-leg-back-l" x="22" y="42" width="4.5" height="11" rx="2.2" fill="#060812" stroke="rgba(255,255,255,0.15)" stroke-width="0.7"/>
+                        <rect class="nox-leg-back-r" x="27" y="42" width="4.5" height="11" rx="2.2" fill="#0B0F1F" stroke="rgba(255,255,255,0.2)" stroke-width="0.7"/>
+
+                        <!-- Kaki Depan -->
+                        <rect class="nox-leg-front-l" x="40" y="42" width="4.5" height="11" rx="2.2" fill="#060812" stroke="rgba(255,255,255,0.15)" stroke-width="0.7"/>
+                        <rect class="nox-leg-front-r" x="45" y="42" width="4.5" height="11" rx="2.2" fill="#0B0F1F" stroke="rgba(255,255,255,0.25)" stroke-width="0.7"/>
+
+                        <!-- Badan & Kepala Kucing -->
+                        <g class="nox-body-group">
+                            <!-- Badan -->
+                            <rect x="18" y="30" width="32" height="16" rx="8" fill="url(#noxFurGrad)" stroke="url(#noxRim)" stroke-width="1.1"/>
+                            
+                            <!-- Kalung Bulan Sabit Kecil -->
+                            <path d="M39 33C42 35 44 38 43 42" stroke="#818CF8" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="43.5" cy="42.5" r="2" fill="#E0E7FF"/>
+
+                            <!-- Kepala -->
+                            <circle cx="46" cy="25" r="11.5" fill="url(#noxFurGrad)" stroke="url(#noxRim)" stroke-width="1.1"/>
+
+                            <!-- Telinga Kiri & Kanan -->
+                            <path d="M37 18L36 8L44 14.5Z" fill="#0B0F1F" stroke="url(#noxRim)" stroke-width="1" stroke-linejoin="round"/>
+                            <path d="M48 14.5L55 8L55 18Z" fill="#0B0F1F" stroke="url(#noxRim)" stroke-width="1" stroke-linejoin="round"/>
+                            <!-- Telinga Dalam -->
+                            <path d="M38.2 16.5L37.8 10.8L42.2 14.5Z" fill="rgba(165,180,252,0.35)"/>
+                            <path d="M49.5 14.5L53.6 10.8L53.4 16.5Z" fill="rgba(165,180,252,0.35)"/>
+
+                            <!-- Wajah: Mata Keemasan Bercahaya -->
+                            <g class="nox-eyes">
+                                <ellipse cx="43.5" cy="25.5" rx="2.2" ry="2.8" fill="#FDE047"/>
+                                <ellipse cx="51.5" cy="25.5" rx="2.2" ry="2.8" fill="#FDE047"/>
+                                <ellipse cx="43.8" cy="25.5" rx="0.85" ry="2.1" fill="#090D1C"/>
+                                <ellipse cx="51.8" cy="25.5" rx="0.85" ry="2.1" fill="#090D1C"/>
+                            </g>
+
+                            <!-- Hidung & Kumis Tipis -->
+                            <circle cx="48" cy="28.5" r="1" fill="#F472B6"/>
+                            <path d="M54 27.5L59 26.5M54 29.5L59 30.2" stroke="rgba(255,255,255,0.35)" stroke-width="0.8" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         3. GALERI MAP & PROJECT INTERAKTIF
+         ========================================================= -->
+    <section id="galeri" class="py-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto space-y-8">
+            <!-- Header & Kontrol Filter -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-300">Showcase Karya</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Galeri Map &amp; Project</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1.5 max-w-xl">
+                        Koleksi dunia 3D, map simulasi, dan sistem antarmuka yang dibangun oleh tim Noxis Studio.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Search Input -->
+                    <div class="relative flex-1 sm:flex-initial">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="searchInput" type="text" placeholder="Cari map atau project..." class="glass-input rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm text-white placeholder-slate-400 w-full sm:w-56">
+                    </div>
+
+                    <!-- Tombol Tambah Project -->
+                    <button onclick="openAddModal()" class="glass-btn-primary text-xs sm:text-sm font-semibold px-4 py-2 rounded-full inline-flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Tambah Map</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Kategori Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button data-category="all" class="filter-btn active bg-white text-slate-950 font-semibold shadow-sm px-4 py-1.5 rounded-full text-xs sm:text-sm transition whitespace-nowrap">
+                    Semua Karya
+                </button>
+                <button data-category="Map 3D" class="filter-btn glass-pill text-slate-300 hover:text-white font-medium px-4 py-1.5 rounded-full text-xs sm:text-sm transition whitespace-nowrap">
+                    Map 3D &amp; Lingkungan
+                </button>
+                <button data-category="Game & Simulasi" class="filter-btn glass-pill text-slate-300 hover:text-white font-medium px-4 py-1.5 rounded-full text-xs sm:text-sm transition whitespace-nowrap">
+                    Game &amp; Simulasi
+                </button>
+                <button data-category="Web & UI" class="filter-btn glass-pill text-slate-300 hover:text-white font-medium px-4 py-1.5 rounded-full text-xs sm:text-sm transition whitespace-nowrap">
+                    Web &amp; UI System
+                </button>
+            </div>
+
+            <!-- Grid Kartu Galeri -->
+            <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Empty State jika pencarian kosong -->
+            <div id="emptyState" class="hidden liquid-glass rounded-3xl p-10 text-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mx-auto">
+                    <i class="fa-solid fa-cat text-lg"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-white">Map atau Project Tidak Ditemukan</h3>
+                <p class="text-slate-400 text-sm max-w-md mx-auto">Coba kata kunci lain atau kembalikan filter ke semua kategori.</p>
+                <button onclick="resetFilters()" class="glass-pill px-4 py-2 rounded-full text-xs font-semibold text-white hover:bg-white/15 transition">
+                    Reset Filter
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. TENTANG NOXIS STUDIO
+         ========================================================= -->
+    <section id="tentang" class="py-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="macos-window rounded-[32px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="glass-pill px-3.5 py-1 rounded-full text-xs font-semibold text-indigo-200 inline-block">Filosofi Studio</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Kucing Hitam di Bawah Bulan Sabit: Presisi, Misteri, &amp; Ketangkasan.
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Di <strong class="text-white">Noxis Studio</strong>, setiap proyek map dan sistem digital dirancang layaknya arsitektur malam—tenang, detail, namun penuh kejutan eksplorasi di setiap sudutnya. Kami menggabungkan estetika <em>Liquid Glass</em> modern dengan performa tinggi agar nyaman dimainkan di PC maupun perangkat mobile.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="liquid-glass rounded-2xl p-4 space-y-2">
+                        <i class="fa-solid fa-cubes text-indigo-300 text-lg"></i>
+                        <h3 class="font-display font-bold text-white text-sm">World &amp; Level Design</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Pembuatan map 3D kustom dengan pencahayaan atmosferik dan optimasi frame rate.</p>
+                    </div>
+                    <div class="liquid-glass rounded-2xl p-4 space-y-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-violet-300 text-lg"></i>
+                        <h3 class="font-display font-bold text-white text-sm">Interactive Systems</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Mekanik gameplay, antarmuka HUD kaca, dan pengalaman web interaktif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. KONTAK & FOOTER
+         ========================================================= -->
+    <section id="kontak" class="py-16 px-4 sm:px-6 pb-28">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-300">Kolaborasi</span>
+                <h2 class="font-display text-3xl font-bold text-white">Mulai Proyek Bersama Noxis Studio</h2>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Ingin memesan pembuatan map kustom, kolaborasi game, atau pengembangan antarmuka? Kirim pesan langsung kepada kami.
+                </p>
+                <div class="space-y-2.5 pt-2">
+                    <button onclick="copyText('hello@noxis.web.id')" class="w-full liquid-glass hover:bg-white/10 rounded-2xl p-3.5 flex items-center justify-between text-left transition">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-indigo-300"></i>
+                            <span class="text-sm text-white font-medium">hello@noxis.web.id</span>
+                        </div>
+                        <span class="text-xs text-slate-400">Salin <i class="fa-regular fa-copy ml-1"></i></span>
+                    </button>
+                    <button onclick="copyText('noxis.web.id')" class="w-full liquid-glass hover:bg-white/10 rounded-2xl p-3.5 flex items-center justify-between text-left transition">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-globe text-violet-300"></i>
+                            <span class="text-sm text-white font-medium">https://noxis.web.id</span>
+                        </div>
+                        <span class="text-xs text-slate-400">Salin <i class="fa-regular fa-copy ml-1"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7">
+                <form id="contactForm" class="macos-window rounded-[28px] p-6 sm:p-8 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Nama / Studio</label>
+                            <input type="text" required placeholder="Nama Anda" class="glass-input w-full rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Email / Discord</label>
+                            <input type="text" required placeholder="nama@email.com" class="glass-input w-full rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Detail Kebutuhan Map / Project</label>
+                        <textarea rows="3" required placeholder="Ceritakan konsep map atau proyek yang ingin dibuat..." class="glass-input w-full rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500"></textarea>
+                    </div>
+                    <button type="submit" class="glass-btn-primary w-full sm:w-auto font-semibold px-6 py-3 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Kirim Pesan</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-8 px-4 sm:px-6 text-center text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-cat text-indigo-300"></i>
+                <span class="font-semibold text-slate-200">Noxis Studio</span>
+                <span>• noxis.web.id</span>
+            </div>
+            <div>© 2026 Noxis Studio. Crafted with Liquid Glass &amp; Moonlight.</div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL 1: DETAIL PREVIEW MAP / PROJECT (MACOS WINDOW)
+         ========================================================= -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+        <div class="macos-window rounded-[28px] max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <button onclick="closeDetailModal()" aria-label="Tutup Modal" class="w-3.5 h-3.5 rounded-full bg-[#ff5f57] hover:brightness-110 transition"></button>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#febc2e]"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#28c840]"></span>
+                </div>
+                <span id="modalWindowTitle" class="text-xs font-medium text-slate-300 truncate max-w-[220px] sm:max-w-sm">Preview</span>
+                <button onclick="closeDetailModal()" class="text-slate-400 hover:text-white text-sm px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <div id="modalPreviewArt" class="h-52 sm:h-60 rounded-2xl overflow-hidden border border-white/15"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="modalCategory" class="glass-pill px-3 py-1 rounded-full text-xs font-semibold text-indigo-200"></span>
+                    <span id="modalStatus" class="text-xs text-emerald-300 font-medium"></span>
+                </div>
+
+                <div>
+                    <h3 id="modalTitle" class="font-display text-2xl font-bold text-white"></h3>
+                    <p id="modalDescription" class="text-slate-300 text-sm mt-2 leading-relaxed"></p>
+                </div>
+
+                <div class="liquid-glass rounded-2xl p-4 space-y-2">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Highlight Fitur</div>
+                    <ul id="modalFeatures" class="space-y-1.5 text-xs sm:text-sm text-slate-200"></ul>
+                </div>
+
+                <div id="modalTags" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: TAMBAH MAP / PROJECT BARU
+         ========================================================= -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+        <div class="macos-window rounded-[28px] max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <button onclick="closeAddModal()" aria-label="Tutup Form" class="w-3.5 h-3.5 rounded-full bg-[#ff5f57]"></button>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#febc2e]"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#28c840]"></span>
+                </div>
+                <span class="text-xs font-medium text-slate-300">Tambah Map / Project Baru</span>
+                <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-sm px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addProjectForm" class="p-5 sm:p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Judul Map / Project</label>
+                    <input id="newTitle" type="text" required placeholder="Contoh: Lunar Outpost 09" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Kategori</label>
+                        <select id="newCategory" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm text-white">
+                            <option value="Map 3D" class="bg-slate-900">Map 3D</option>
+                            <option value="Game & Simulasi" class="bg-slate-900">Game &amp; Simulasi</option>
+                            <option value="Web & UI" class="bg-slate-900">Web &amp; UI</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Nuansa Visual</label>
+                        <select id="newTheme" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm text-white">
+                            <option value="midnight" class="bg-slate-900">Midnight Moon</option>
+                            <option value="cyber" class="bg-slate-900">Cyber Neon</option>
+                            <option value="emerald" class="bg-slate-900">Sylvan Emerald</option>
+                            <option value="amber" class="bg-slate-900">Eclipse Amber</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Status Rilis</label>
+                    <input id="newStatus" type="text" placeholder="Released • v1.0" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Deskripsi Singkat</label>
+                    <textarea id="newDesc" rows="3" required placeholder="Jelaskan atmosfer, ukuran area, atau fitur utama..." class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Tags (pisahkan dengan koma)</label>
+                    <input id="newTags" type="text" placeholder="Roblox Studio, Blender, Lighting" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeAddModal()" class="glass-pill px-4 py-2.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white">Batal</button>
+                    <button type="submit" class="glass-btn-primary px-5 py-2.5 rounded-full text-xs font-semibold">Simpan ke Galeri</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION (PENGGANTI ALERT)
+         ========================================================= -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="macos-window rounded-2xl px-4 py-3 flex items-center gap-3 shadow-2xl">
+            <div class="w-8 h-8 rounded-xl bg-indigo-500/25 border border-indigo-400/40 flex items-center justify-center text-indigo-200">
+                <i class="fa-solid fa-check text-xs"></i>
+            </div>
+            <span id="toastMessage" class="text-xs sm:text-sm font-medium text-white">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: DATA GALERI, SVG GENERATOR & INTERAKTIVITAS
+         ========================================================= -->
+    <script>
+        // Data Default Galeri Map & Project Noxis Studio
+        const defaultProjects = [
+            {
+                id: 'noxis-1',
+                title: 'Nocturne Citadel — Eclipse Hub',
+                category: 'Map 3D',
+                theme: 'midnight',
+                status: 'Released • Featured Map',
+                description: 'Map lobi utama bertema benteng observatorium bulan dengan arsitektur kaca kristal, jembatan cahaya, dan pencahayaan malam volumetrik yang dirancang untuk pengalaman eksplorasi sosial.',
+                features: [
+                    'Area eksplorasi seluas 1200x1200 studs dengan 4 distrik utama',
+                    'Sistem pencahayaan malam dinamis & refleksi bulan sabit',
+                    'Optimasi mesh & LOD untuk frame rate tinggi di semua perangkat'
+                ],
+                tags: ['Blender 3D', 'Roblox Studio', 'PBR Lighting', 'Level Design']
+            },
+            {
+                id: 'noxis-2',
+                title: 'Aether Drift — Midnight Circuit',
+                category: 'Game & Simulasi',
+                theme: 'cyber',
+                status: 'Live • v2.4',
+                description: 'Sirkuit balap pegunungan malam bergaya touge modern dengan jalanan basah reflektif, terowongan neon kabut, dan sistem checkpoint waktu presisi.',
+                features: [
+                    'Lintasan sepanjang 6.8 km dengan tikungan teknis & elevasi ekstrem',
+                    'Efek permukaan aspal basah & kabut lembah realistis',
+                    'Integrasi papan peringkat waktu putaran tercepat'
+                ],
+                tags: ['Unreal / Studio', 'Physics Tuning', 'Environment Art']
+            },
+            {
+                id: 'noxis-3',
+                title: 'Sylvan Moonlake Sanctuary',
+                category: 'Map 3D',
+                theme: 'emerald',
+                status: 'Completed • Showcase',
+                description: 'Lingkungan hutan mistis dengan danau cermin, kuil batu kuno, dan kunang-kunang bercahaya lembut di bawah langit berbintang.',
+                features: [
+                    'Foliage kustom dengan animasi angin alami',
+                    'Air danau reflektif dengan efek riak interaktif',
+                    'Zona roleplay & spot fotografi sinematik'
+                ],
+                tags: ['Terrain Sculpting', 'Custom Shaders', '3D Modeling']
+            },
+            {
+                id: 'noxis-4',
+                title: 'NoxisOS — Liquid Glass HUD Kit',
+                category: 'Web & UI',
+                theme: 'midnight',
+                status: 'Open System • UI Kit',
+                description: 'Paket antarmuka pengguna bergaya macOS Tahoe untuk game dan aplikasi web modern dengan efek transparansi frosted glass dan animasi mikro responsif.',
+                features: [
+                    'Komponen jendela modular, dock navigasi, dan inventori kaca',
+                    'Kontras tipografi tinggi yang nyaman dibaca di layar gelap',
+                    'Adaptif untuk resolusi desktop maupun layar sentuh mobile'
+                ],
+                tags: ['UI/UX Design', 'Tailwind CSS', 'Figma', 'Motion']
+            },
+            {
+                id: 'noxis-5',
+                title: 'Solstice Spire — PvP Arena',
+                category: 'Game & Simulasi',
+                theme: 'amber',
+                status: 'Released • v1.8',
+                description: 'Arena pertarungan vertikal di puncak menara kuno saat gerhana bulan total, menghadirkan tata letak simetris yang kompetitif dan jalur flank taktis.',
+                features: [
+                    'Desain layout 3-jalur seimbang untuk pertandingan kompetitif',
+                    'Platform lompat & perlindungan dinamis di setiap sudut',
+                    'Atmosfer gerhana dramatis dengan partikel bara cahaya'
+                ],
+                tags: ['Level Balancing', 'Combat Map', '3D Assets']
+            },
+            {
+                id: 'noxis-6',
+                title: 'Portofolio Web noxis.web.id',
+                category: 'Web & UI',
+                theme: 'cyber',
+                status: 'Production • 2026',
+                description: 'Platform etalase digital resmi Noxis Studio yang menggabungkan identitas kucing hitam & bulan sabit dalam balutan estetika Liquid Glass generasi terbaru.',
+                features: [
+                    'Galeri filter interaktif & pratinjau jendela bergaya macOS',
+                    'Ilustrasi vektor prosedural ringan tanpa beban gambar berat',
+                    'Arsitektur satu halaman responsif dan cepat'
+                ],
+                tags: ['HTML5', 'Tailwind CSS', 'SVG Art', 'JavaScript']
+            }
+        ];
+
+        // State Aplikasi
+        let projects = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // Muat data dari localStorage jika tersedia
+        function loadProjects() {
+            try {
+                const saved = localStorage.getItem('noxis_studio_projects_v1');
+                if (saved) {
+                    projects = JSON.parse(saved);
+                } else {
+                    projects = [...defaultProjects];
+                }
+            } catch (e) {
+                projects = [...defaultProjects];
+            }
+            updateStats();
+            renderGallery();
+        }
+
+        function saveProjects() {
+            try {
+                localStorage.setItem('noxis_studio_projects_v1', JSON.stringify(projects));
+            } catch (e) {
+                // Abaikan jika storage dibatasi
+            }
+            updateStats();
+        }
+
+        function updateStats() {
+            const statEl = document.getElementById('statTotalProjects');
+            if (statEl) {
+                statEl.textContent = `${projects.length}+`;
+            }
+        }
+
+        // Generator Artwork SVG Kustom untuk Setiap Map/Project (Anti-broken image & Sangat Estetik)
+        function generateMapArtwork(theme, title) {
+            const palettes = {
+                midnight: {
+                    bg1: '#090e24',
+                    bg2: '#1e1b4b',
+                    accent: '#818cf8',
+                    glow: '#c7d2fe',
+                    mountain1: '#0f172a',
+                    mountain2: '#1e293b'
+                },
+                cyber: {
+                    bg1: '#0b0924',
+                    bg2: '#311042',
+                    accent: '#38bdf8',
+                    glow: '#e879f9',
+                    mountain1: '#111029',
+                    mountain2: '#1f1b4d'
+                },
+                emerald: {
+                    bg1: '#041418',
+                    bg2: '#0f2e2e',
+                    accent: '#34d399',
+                    glow: '#a7f3d0',
+                    mountain1: '#061e22',
+                    mountain2: '#0d3336'
+                },
+                amber: {
+                    bg1: '#140c14',
+                    bg2: '#2e1a12',
+                    accent: '#fbbf24',
+                    glow: '#fde68a',
+                    mountain1: '#1c1218',
+                    mountain2: '#33201b'
+                }
+            };
+
+            const p = palettes[theme] || palettes.midnight;
+            const uid = Math.random().toString(36).substring(2, 8);
+
+            return `
+                <svg viewBox="0 0 600 320" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="sky_${uid}" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${p.bg1}"/>
+                            <stop offset="100%" stop-color="${p.bg2}"/>
+                        </linearGradient>
+                        <radialGradient id="moonGlow_${uid}" cx="75%" cy="28%" r="45%">
+                            <stop offset="0%" stop-color="${p.glow}" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="gridLine_${uid}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="${p.accent}" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Langit & Cahaya Bulan -->
+                    <rect width="600" height="320" fill="url(#sky_${uid})"/>
+                    <rect width="600" height="320" fill="url(#moonGlow_${uid})"/>
+
+                    <!-- Bulan Sabit di Langit Map -->
+                    <path d="M465 55C452 48 436 47 422 53C397 64 386 93 397 118C408 143 437 154 462 143C470 139 477 134 482 127C466 131 448 123 440 107C432 90 439 70 456 61C459 60 462 58 465 55Z" fill="${p.glow}" opacity="0.85"/>
+
+                    <!-- Bintang -->
+                    <circle cx="95" cy="65" r="1.8" fill="#ffffff" opacity="0.8"/>
+                    <circle cx="180" cy="48" r="1.2" fill="#ffffff" opacity="0.6"/>
+                    <circle cx="270" cy="82" r="2" fill="${p.glow}" opacity="0.75"/>
+                    <circle cx="520" cy="95" r="1.5" fill="#ffffff" opacity="0.7"/>
+                    <circle cx="140" cy="115" r="1.3" fill="${p.accent}" opacity="0.8"/>
+
+                    <!-- Pegunungan / Siluet Arsitektur Map -->
+                    <path d="M0 235 L110 155 L215 215 L335 130 L455 205 L600 145 L600 320 L0 320 Z" fill="${p.mountain2}" opacity="0.85"/>
+                    <path d="M0 265 L145 190 L265 245 L395 175 L515 235 L600 195 L600 320 L0 320 Z" fill="${p.mountain1}"/>
+
+                    <!-- Grid Topografi Map (Kesan 3D Environment) -->
+                    <g stroke="url(#gridLine_${uid})" stroke-width="1">
+                        <line x1="0" y1="255" x2="600" y2="255"/>
+                        <line x1="0" y1="278" x2="600" y2="278"/>
+                        <line x1="0" y1="302" x2="600" y2="302"/>
+                        <line x1="150" y1="240" x2="60" y2="320"/>
+                        <line x1="300" y1="240" x2="300" y2="320"/>
+                        <line x1="450" y1="240" x2="540" y2="320"/>
+                    </g>
+
+                    <!-- Marker Koordinat Map -->
+                    <g transform="translate(86, 178)">
+                        <circle cx="0" cy="0" r="14" fill="${p.accent}" opacity="0.22"/>
+                        <circle cx="0" cy="0" r="5" fill="${p.glow}"/>
+                        <rect x="12" y="-11" width="118" height="22" rx="11" fill="rgba(7,10,24,0.72)" stroke="rgba(255,255,255,0.22)"/>
+                        <text x="23" y="4" fill="#f8fafc" font-family="Inter, sans-serif" font-size="10" font-weight="600">NOXIS • SECTOR 01</text>
+                    </g>
+                </svg>
+            `;
+        }
+
+        // Render Kartu Galeri
+        function renderGallery() {
+            const grid = document.getElementById('projectGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = projects.filter(item => {
+                const matchCat = activeCategory === 'all' || item.category === activeCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.tags.some(t => t.toLowerCase().includes(q));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(project => `
+                <article onclick="openDetailModal('${project.id}')" class="liquid-glass liquid-glass-hover tilt-card rounded-[26px] overflow-hidden flex flex-col cursor-pointer group">
+                    <!-- Thumbnail Map / Project -->
+                    <div class="relative h-48 overflow-hidden border-b border-white/10">
+                        <div class="w-full h-full transform group-hover:scale-105 transition-transform duration-500">
+                            ${generateMapArtwork(project.theme, project.title)}
+                        </div>
+                        
+                        <!-- Badge Kategori Kiri Atas -->
+                        <div class="absolute top-3.5 left-3.5 glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-white">
+                            ${escapeHTML(project.category)}
+                        </div>
+
+                        <!-- Mini Window Dots Kanan Atas -->
+                        <div class="absolute top-4 right-3.5 flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/10">
+                            <span class="w-2 h-2 rounded-full bg-[#ff5f57]"></span>
+                            <span class="w-2 h-2 rounded-full bg-[#febc2e]"></span>
+                            <span class="w-2 h-2 rounded-full bg-[#28c840]"></span>
+                        </div>
+                    </div>
+
+                    <!-- Konten Kartu -->
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-[11px] text-indigo-300 font-medium mb-1">${escapeHTML(project.status)}</div>
+                            <h3 class="font-display text-lg font-bold text-white group-hover:text-indigo-200 transition line-clamp-1">
+                                ${escapeHTML(project.title)}
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
+                                ${escapeHTML(project.description)}
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-1.5">
+                                ${project.tags.slice(0, 3).map(tag => `
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-slate-300">
+                                        ${escapeHTML(tag)}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <!-- Footer Card Action -->
+                            <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-white">
+                                <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1.5 text-indigo-200">
+                                    <span>Lihat Detail Map</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </span>
+                                <span class="text-slate-500 font-normal">noxis.web.id</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Escape HTML untuk keamanan input user
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Event Filter Kategori
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'text-slate-950', 'font-semibold', 'shadow-sm');
+                    b.classList.add('text-slate-300', 'font-medium');
+                });
+                btn.classList.add('active', 'bg-white', 'text-slate-950', 'font-semibold', 'shadow-sm');
+                btn.classList.remove('text-slate-300', 'font-medium');
+
+                activeCategory = btn.getAttribute('data-category');
+                renderGallery();
+            });
+        });
+
+        // Event Pencarian
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderGallery();
+        });
+
+        function resetFilters() {
+            activeCategory = 'all';
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.filter-btn').forEach((b, idx) => {
+                if (idx === 0) {
+                    b.classList.add('active', 'bg-white', 'text-slate-950', 'font-semibold', 'shadow-sm');
+                    b.classList.remove('text-slate-300', 'font-medium');
+                } else {
+                    b.classList.remove('active', 'bg-white', 'text-slate-950', 'font-semibold', 'shadow-sm');
+                    b.classList.add('text-slate-300', 'font-medium');
+                }
+            });
+            renderGallery();
+        }
+
+        // Modal Detail Project
+        function openDetailModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modalWindowTitle').textContent = `${project.title} — Noxis Preview`;
+            document.getElementById('modalPreviewArt').innerHTML = generateMapArtwork(project.theme, project.title);
+            document.getElementById('modalCategory').textContent = project.category;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalStatus').textContent = project.status;
+            document.getElementById('modalDescription').textContent = project.description;
+
+            const featuresEl = document.getElementById('modalFeatures');
+            featuresEl.innerHTML = (project.features || ['Desain atmosferik khas Noxis Studio']).map(f => `
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-indigo-400 mt-1 text-xs"></i>
+                    <span>${escapeHTML(f)}</span>
+                </li>
+            `).join('');
+
+            const tagsEl = document.getElementById('modalTags');
+            tagsEl.innerHTML = project.tags.map(t => `
+                <span class="glass-pill px-3 py-1 rounded-full text-xs text-slate-200 font-medium">
+                    ${escapeHTML(t)}
+                </span>
+            `).join('');
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Modal Tambah Project
+        function openAddModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Submit Form Tambah Project
+        document.getElementById('addProjectForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('newTitle').value.trim();
+            const category = document.getElementById('newCategory').value;
+            const theme = document.getElementById('newTheme').value;
+            const description = document.getElementById('newDesc').value.trim();
+            const tagsRaw = document.getElementById('newTags').value.trim();
+            const status = document.getElementById('newStatus').value.trim() || 'Released • New';
+
+            const tags = tagsRaw
+                ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean)
+                : ['Noxis Custom', '3D Environment'];
+
+            const newProject = {
+                id: 'noxis-' + Date.now(),
+                title,
+                category,
+                theme,
+                status,
+                description,
+                features: [
+                    'Dirancang khusus oleh tim kreatif Noxis Studio (noxis.web.id)',
+                    'Pencahayaan malam & struktur lingkungan teroptimasi',
+                    'Siap diintegrasikan ke dalam ekosistem proyek utama'
+                ],
+                tags
+            };
+
+            projects.unshift(newProject);
+            saveProjects();
+            renderGallery();
+            closeAddModal();
+            e.target.reset();
+            showToast(`"${title}" berhasil ditambahkan ke galeri!`);
+        });
+
+        // Tutup modal saat klik area luar jendela
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') closeDetailModal();
+        });
+        document.getElementById('addModal').addEventListener('click', (e) => {
+            if (e.target.id === 'addModal') closeAddModal();
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Form Kontak
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Pesan Anda telah terkirim ke Noxis Studio!');
+        });
+
+        // Copy Clipboard (Kompatibel Iframe)
+        function copyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Disalin: ${text}`);
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const label = document.getElementById('toastMessage');
+            label.textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProjects();
+            initLiquidGlassInteractivity();
+            initNoxCatMascot();
+        });
+
+        /* =========================================================
+           1. INTERAKTIVITAS LIQUID GLASS (SPOTLIGHT, 3D TILT, RIPPLE & GYRO)
+           ========================================================= */
+        function initLiquidGlassInteractivity() {
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+            // A. Specular Spotlight yang mengikuti kursor di seluruh elemen kaca
+            document.addEventListener('pointermove', (e) => {
+                const glassElements = document.querySelectorAll('.liquid-glass, .macos-window');
+                glassElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    // Optimasi: hanya hitung jika pointer dekat dengan elemen
+                    if (
+                        e.clientX >= rect.left - 180 &&
+                        e.clientX <= rect.right + 180 &&
+                        e.clientY >= rect.top - 180 &&
+                        e.clientY <= rect.bottom + 180
+                    ) {
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        el.style.setProperty('--mouse-x', `${x}px`);
+                        el.style.setProperty('--mouse-y', `${y}px`);
+                        el.style.setProperty('--spotlight-opacity', '1');
+                    } else {
+                        el.style.setProperty('--spotlight-opacity', '0');
+                    }
+                });
+            }, { passive: true });
+
+            // B. Efek 3D Magnetic Tilt pada Kartu Galeri & Hero Window
+            document.addEventListener('pointermove', (e) => {
+                if (isTouchDevice && e.pointerType === 'touch') return;
+                const targetCard = e.target.closest('.tilt-card, #heroWindowCard');
+                if (!targetCard) return;
+
+                const rect = targetCard.getBoundingClientRect();
+                const relX = (e.clientX - rect.left) / rect.width - 0.5;
+                const relY = (e.clientY - rect.top) / rect.height - 0.5;
+                const maxTilt = targetCard.id === 'heroWindowCard' ? 6 : 5;
+
+                const rotateX = (-relY * maxTilt).toFixed(2);
+                const rotateY = (relX * maxTilt).toFixed(2);
+                targetCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            }, { passive: true });
+
+            document.addEventListener('pointerout', (e) => {
+                const targetCard = e.target.closest('.tilt-card, #heroWindowCard');
+                if (targetCard && !targetCard.contains(e.relatedTarget)) {
+                    targetCard.style.transform = '';
+                }
+            });
+
+            // C. Touch & Click Ripple Effect (Sangat terasa di Handphone & Desktop)
+            document.addEventListener('pointerdown', (e) => {
+                createLiquidRipple(e.clientX, e.clientY);
+
+                // Kilau spotlight singkat di titik sentuhan layar HP
+                const glassEl = e.target.closest('.liquid-glass, .macos-window');
+                if (glassEl) {
+                    const rect = glassEl.getBoundingClientRect();
+                    glassEl.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    glassEl.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                    glassEl.style.setProperty('--spotlight-opacity', '1');
+                    setTimeout(() => {
+                        glassEl.style.setProperty('--spotlight-opacity', '0');
+                    }, 750);
+                }
+            }, { passive: true });
+
+            // D. Parallax Latar Belakang Aurora (Mouse Desktop & Gyroscope Handphone)
+            const orbMoon = document.getElementById('orbMoonlight');
+            const orbNebula = document.getElementById('orbNebula');
+
+            window.addEventListener('mousemove', (e) => {
+                const nx = (e.clientX / window.innerWidth - 0.5) * 32;
+                const ny = (e.clientY / window.innerHeight - 0.5) * 32;
+                if (orbMoon) orbMoon.style.transform = `translate(${-nx}px, ${-ny}px)`;
+                if (orbNebula) orbNebula.style.transform = `translate(${nx * 0.8}px, ${ny * 0.8}px)`;
+            }, { passive: true });
+
+            window.addEventListener('deviceorientation', (e) => {
+                if (e.gamma === null || e.beta === null) return;
+                const tiltX = Math.max(-30, Math.min(30, e.gamma)) * 1.1;
+                const tiltY = Math.max(-30, Math.min(30, e.beta - 45)) * 0.9;
+                if (orbMoon) orbMoon.style.transform = `translate(${tiltX}px, ${tiltY}px)`;
+                if (orbNebula) orbNebula.style.transform = `translate(${-tiltX * 0.8}px, ${-tiltY * 0.8}px)`;
+            }, { passive: true });
+        }
+
+        function createLiquidRipple(x, y) {
+            const ripple = document.createElement('span');
+            ripple.className = 'touch-ripple';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 860);
+        }
+
+        /* =========================================================
+           2. MASKOT KUCING HITAM INTERAKTIF ("NOX") PATROLI KIRI-KANAN
+           ========================================================= */
+        let noxEnabled = true;
+        let noxState = {
+            x: 40,
+            targetX: 300,
+            direction: 1, // 1 = bergerak ke kanan, -1 = bergerak ke kiri
+            mode: 'walk', // 'walk', 'run', 'idle'
+            idleTimer: 0,
+            pawCooldown: 0,
+            bubbleTimer: null,
+            manualTarget: false
+        };
+
+        function getPatrolBounds() {
+            const minX = 16;
+            const maxX = Math.max(minX + 60, window.innerWidth - 84);
+            return { minX, maxX };
+        }
+
+        function initNoxCatMascot() {
+            const container = document.getElementById('noxMascotContainer');
+            const hitbox = document.getElementById('noxInteractiveHitbox');
+            const flipWrapper = document.getElementById('noxFlipWrapper');
+
+            if (!container || !hitbox) return;
+
+            const { minX, maxX } = getPatrolBounds();
+            noxState.x = minX + 12;
+            noxState.direction = 1;
+            noxState.targetX = maxX;
+            noxState.mode = 'walk';
+            flipWrapper.style.transform = `scaleX(${noxState.direction})`;
+
+            // Klik / Tap langsung pada tubuh kucing Nox
+            hitbox.addEventListener('pointerdown', (e) => {
+                e.stopPropagation();
+                triggerNoxJumpAndReaction();
+            });
+
+            // Saat layar di-tap (HP/Desktop) di area kosong, kucing berlari ke posisi X tersebut lalu lanjut patroli kiri-kanan
+            document.addEventListener('pointerdown', (e) => {
+                if (!noxEnabled) return;
+                if (e.target.closest('input, textarea, select, button, a, #detailModal, #addModal, #noxInteractiveHitbox')) return;
+
+                const { minX: bMin, maxX: bMax } = getPatrolBounds();
+                const clampedX = Math.max(bMin, Math.min(bMax, e.clientX - 34));
+                noxState.targetX = clampedX;
+                noxState.manualTarget = true;
+                noxState.mode = 'run';
+                noxState.idleTimer = 0;
+
+                if (e.pointerType === 'touch') {
+                    showNoxBubble('🐾', 'Ke sini!');
+                }
+            }, { passive: true });
+
+            // Sapaan awal setelah 1.2 detik
+            setTimeout(() => {
+                if (noxEnabled) showNoxBubble('🌙', 'Meow~ Patroli!');
+            }, 1200);
+
+            // Loop animasi 60fps: Patroli kiri-kanan mulus tanpa henti di HP maupun Desktop
+            let lastTime = performance.now();
+            function updateNoxLoop(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
+                if (noxEnabled) {
+                    const { minX: boundLeft, maxX: boundRight } = getPatrolBounds();
+                    if (noxState.x > boundRight) noxState.x = boundRight;
+                    if (noxState.x < boundLeft) noxState.x = boundLeft;
+
+                    if (noxState.mode === 'idle') {
+                        noxState.idleTimer -= dt;
+                        container.classList.remove('nox-walking', 'nox-running');
+                        container.classList.add('nox-stretching');
+
+                        if (noxState.idleTimer <= 0) {
+                            container.classList.remove('nox-stretching');
+                            // Lanjutkan patroli ke sisi berlawanan (kiri <-> kanan)
+                            if (noxState.manualTarget) {
+                                noxState.manualTarget = false;
+                                noxState.targetX = noxState.direction === 1 ? boundRight : boundLeft;
+                            } else {
+                                noxState.direction = noxState.direction === 1 ? -1 : 1;
+                                noxState.targetX = noxState.direction === 1 ? boundRight : boundLeft;
+                            }
+                            noxState.mode = 'walk';
+                        }
+                    } else {
+                        container.classList.remove('nox-stretching');
+                        const dx = noxState.targetX - noxState.x;
+                        const dist = Math.abs(dx);
+
+                        if (dist < 5) {
+                            // Tiba di ujung kiri/kanan atau titik tap -> istirahat sejenak sebelum berbalik arah
+                            noxState.x = noxState.targetX;
+                            noxState.mode = 'idle';
+                            noxState.idleTimer = noxState.manualTarget ? 1.1 : (0.9 + Math.random() * 1.2);
+                            container.classList.remove('nox-walking', 'nox-running');
+                        } else {
+                            noxState.direction = dx > 0 ? 1 : -1;
+                            flipWrapper.style.transform = `scaleX(${noxState.direction})`;
+
+                            const speed = noxState.mode === 'run' ? 225 : 88;
+                            noxState.x += noxState.direction * speed * dt;
+
+                            if (noxState.mode === 'run') {
+                                container.classList.add('nox-running');
+                                container.classList.remove('nox-walking');
+                            } else {
+                                container.classList.add('nox-walking');
+                                container.classList.remove('nox-running');
+                            }
+
+                            // Tinggalkan jejak kaki bercahaya saat berlari
+                            noxState.pawCooldown -= dt;
+                            if (noxState.mode === 'run' && noxState.pawCooldown <= 0) {
+                                spawnGlowingPaw(noxState.x + 28);
+                                noxState.pawCooldown = 0.22;
+                            }
+                        }
+                    }
+
+                    container.style.transform = `translate3d(${noxState.x}px, 0, 0)`;
+                }
+
+                requestAnimationFrame(updateNoxLoop);
+            }
+
+            requestAnimationFrame(updateNoxLoop);
+        }
+
+        function triggerNoxJumpAndReaction() {
+            const jumpWrapper = document.getElementById('noxJumpWrapper');
+            if (!jumpWrapper) return;
+
+            jumpWrapper.classList.remove('nox-jump');
+            void jumpWrapper.offsetWidth; // trigger reflow
+            jumpWrapper.classList.add('nox-jump');
+
+            const reactions = [
+                { icon: '💜', text: 'Purr~' },
+                { icon: '🌙', text: 'Noxis!' },
+                { icon: '✨', text: 'Meow!' },
+                { icon: '🐾', text: 'Halo!' },
+                { icon: '⭐', text: 'Mrrp~' }
+            ];
+            const pick = reactions[Math.floor(Math.random() * reactions.length)];
+            showNoxBubble(pick.icon, pick.text);
+        }
+
+        function showNoxBubble(icon, text) {
+            const bubble = document.getElementById('noxBubble');
+            const iconEl = document.getElementById('noxBubbleIcon');
+            const textEl = document.getElementById('noxBubbleText');
+            if (!bubble) return;
+
+            iconEl.textContent = icon;
+            textEl.textContent = text;
+            bubble.classList.remove('opacity-0', 'scale-75', '-translate-y-1');
+            bubble.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+
+            clearTimeout(noxState.bubbleTimer);
+            noxState.bubbleTimer = setTimeout(() => {
+                bubble.classList.add('opacity-0', 'scale-75', '-translate-y-1');
+                bubble.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        function spawnGlowingPaw(xPos) {
+            const paw = document.createElement('div');
+            paw.className = 'nox-paw-print text-indigo-300/70 text-[10px]';
+            paw.style.left = `${xPos}px`;
+            paw.innerHTML = '<i class="fa-solid fa-paw"></i>';
+            document.body.appendChild(paw);
+            setTimeout(() => paw.remove(), 1800);
+        }
+
+        function toggleNoxCat() {
+            noxEnabled = !noxEnabled;
+            const container = document.getElementById('noxMascotContainer');
+            const label = document.getElementById('toggleCatLabel');
+
+            if (noxEnabled) {
+                container.style.opacity = '1';
+                container.style.pointerEvents = 'none';
+                document.getElementById('noxInteractiveHitbox').style.pointerEvents = 'auto';
+                if (label) label.textContent = 'Nox: Aktif';
+                triggerNoxJumpAndReaction();
+                showToast('Kucing Nox kembali menemani layar Anda!');
+            } else {
+                container.style.opacity = '0';
+                document.getElementById('noxInteractiveHitbox').style.pointerEvents = 'none';
+                if (label) label.textContent = 'Nox: Sembunyi';
+                showToast('Kucing Nox beristirahat sementara.');
+            }
+        }
+    </script>
+</body>
+</html>
